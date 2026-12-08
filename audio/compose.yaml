@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
 
   pipewire:
-    image: wgraj/pipewire:0.1.1
+    image: wgraj/pipewire:0.2.0
     container_name: pipewire
     volumes:
       - pipewire:/pipewire
@@ -44,6 +44,7 @@ services:
       - PUID=${UID}
       - PGID=${GID}
       - BLUETOOTH_A2DP=1
+      - DEFAULT_SINK_VOLUME=1.0
     network_mode: host
     restart: unless-stopped
     cap_add:
